@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix</title>
+<style>
+    body {
+        margin: 0;
+        background-color: #141414;
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+    }
+
+    .header {
+        padding: 20px 40px;
+        text-align: left;
+    }
+
+    .logo {
+        font-size: 32px;
+        font-weight: bold;
+        color: #e50914;
+        letter-spacing: -2px;
+    }
+
+    /* SECCIÓN PERFILES */
+    .profiles {
+        margin-top: 140px;
+    }
+
+    .profiles h2 {
+        font-size: 48px;
+        font-weight: normal;
+        margin-bottom: 30px;
+    }
+
+    .profile-list {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .profile {
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+
+    .profile:hover {
+        transform: scale(1.1);
+    }
+
+    .profile img {
+        width: 150px;
+        height: 150px;
+        border-radius: 6px;
+        border: 3px solid transparent;
+    }
+
+    .profile:hover img {
+        border: 3px solid white;
+    }
+
+    .profile p {
+        font-size: 18px;
+        color: #9b9b9b;
+        margin-top: 10px;
+    }
+
+    /* CATÁLOGO (OCULTO HASTA SELECCIONAR PERFIL) */
+    .catalog {
+        display: none;
+        padding: 20px 40px;
+        margin-top: 40px;
+    }
+
+    .row h3 {
+        text-align: left;
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .slider {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 20px;
+        scrollbar-width: none;
+    }
+
+    .slider::-webkit-scrollbar {
+        display: none;
+    }
+
+    .movie {
+        min-width: 160px;
+        height: 240px;
+        border-radius: 5px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.3s;
+        background: #000;
+    }
+
+    .movie:hover {
+        transform: scale(1.1);
+    }
+
+    .movie img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* MODAL VIDEO */
+    .modal {
+        display: none;
+        position: fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        background: rgba(0,0,0,0.8);
+        justify-content: center;
+        align-items: center;
+        z-index: 20;
+    }
+
+    .modal-content {
+        width: 90%;
+        max-width: 900px;
+        background: #000;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .modal-content video {
+        width: 100%;
+        border-radius: 8px;
+    }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">NETFLIX</div>
+</div>
+
+<section class="profiles" id="profiles">
+    <h2>¿Quién está viendo?</h2>
+    <div class="profile-list">
+        <div class="profile" onclick="selectProfile('Osvaldo')">
+            <img src="Osvaldo.png" alt="Perfil 1">
+            <p>Perfil 1</p>
+        </div>
+    </div>
+</section>
+
+<main class="catalog" id="catalog">
+
+    <div class="row">
+        <h3>Mis Películas</h3>
+        <div class="slider" id="slider"></div>
+    </div>
+
+</main>
+
+<div class="modal" id="modal">
+    <div class="modal-content" id="modalContent"></div>
+</div>
+
+<script>
+    // 🎬 Aquí pones tus pelis locales
+    const movies = [
+        { title:"Las Cronicas de Navidad", poster:"Las Cronicas de Navidad.jpg", video:"Las Cronicas de Navidad.mp4" },
+        { title:"Las Cronicas de Navidad 2", poster:"Las Cronicas de Navidad 2.jpg", video:"Las Cronicas de Navidad 2.mp4" }
+    ];
+
+    const profiles = document.getElementById('profiles');
+    const catalog = document.getElementById('catalog');
+    const slider = document.getElementById('slider');
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modalContent');
+
+    function selectProfile(name){
+        profiles.style.display = "none";
+        catalog.style.display = "block";
+        loadMovies();
+    }
+
+    function loadMovies(){
+        slider.innerHTML = '';
+        movies.forEach(m => {
+            const div = document.createElement('div');
+            div.className = 'movie';
+            div.innerHTML = `<img src="${m.poster}" alt="${m.title}">`;
+            div.onclick = () => playMovie(m.video);
+            slider.appendChild(div);
+        });
+    }
+
+    function playMovie(videoFile){
+        modalContent.innerHTML = `<video src="${videoFile}" controls autoplay></video>`;
+        modal.style.display = 'flex';
+    }
+
+    modal.onclick = (e) => {
+        if(e.target === modal) modal.style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
